@@ -92,10 +92,10 @@ function triggerLevelTransition() {
   currentLevelIndex++;
   gameObjects = [];
 
-  if(currentlLevelIndex >= LEVELS.length){
+  if(currentLevelIndex >= LEVELS.length){
     player.winConditionMet = true;
   } else {
-    currentlLevel = LEVELS[currentLevelIndex];
+    currentLevel = LEVELS[currentLevelIndex];
     generateLevel();
   }
 }
