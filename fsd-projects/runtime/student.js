@@ -75,6 +75,7 @@ function handleProjectileCollisions() {
 }
 
 function handleHallebotGenericCollisions() {
+  // TODO 9: Handle collisions between Hallebot and game objects
   for(var i = 0; i < gameObjects.length; i++ ){
     var currentObject = gameObjects[i];
     if(currentObject.type !== "platform"){
@@ -83,9 +84,18 @@ function handleHallebotGenericCollisions() {
        }
     }
   }
- // TODO 9: Handle collisions between Hallebot and game objects
+ 
 }
 
 function triggerLevelTransition() {
   // TODO 10: Transition to the next level or show win screen
+  currentLevelIndex++;
+  gameObjects = [];
+
+  if(currentlLevelIndex >= LEVELS.length){
+    player.winConditionMet = true;
+  } else {
+    currentlLevel = LEVELS[currentLevelIndex];
+    generateLevel();
+  }
 }
