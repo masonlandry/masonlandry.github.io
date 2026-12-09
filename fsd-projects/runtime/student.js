@@ -75,7 +75,15 @@ function handleProjectileCollisions() {
 }
 
 function handleHallebotGenericCollisions() {
-  // TODO 9: Handle collisions between Hallebot and game objects
+  for(var i = 0; i < gameObjects.length; i++ ){
+    var currentObject = gameObjects[i];
+    if(currentObject.type !== "platform"){
+      if(isGenericCollision(currentObject)){
+         handleHallebotGenericCollision(i);
+       }
+    }
+  }
+ // TODO 9: Handle collisions between Hallebot and game objects
 }
 
 function triggerLevelTransition() {
